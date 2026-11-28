@@ -67,9 +67,8 @@ public class AppDelegate : IosAvaloniaAppDelegate<ClassicAvaloniaApp>
             ? ClientTransportOptions.NormalMemory
             : ClientTransportOptions.ForCurrentPlatform();
 #endif
-        options.LogServiceOptions = new LogServiceOptions {
-            MinLogLevel = LogLevel.Information
-        };
+        // the level alone: the log's other options keep AppOptions' defaults
+        options.LogServiceOptions.MinLogLevel = LogLevel.Information;
         // Updates come from the App Store: the provider finds the released version by bundle id.
         options.UpdaterOptions = new AppUpdaterOptions {
             UpdaterProvider = new AppStoreAppUpdaterProvider(options.AppVersion)
