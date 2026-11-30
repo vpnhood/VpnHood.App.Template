@@ -19,6 +19,9 @@ only for what `app/` cannot say, such as an Android file the README names.
 | change the privacy summary of the first run, or add a language to it | `app/branding/content/<language>/privacy-consent.md` |
 | take a newer VpnHood | `<VpnHoodVersion>` in `app/app.props` |
 
+A new app's `VhAppIdBase` is its maker's domain reversed, then the app's name (`com.example.myvpn`). Each build adds
+its platform and store to it, so leave the heads' ids to the build.
+
 ## Rules that break a release when ignored
 
 - `VhAppIdBase` names the app in the stores and on every device: never change it after the first release.

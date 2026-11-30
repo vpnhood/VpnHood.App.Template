@@ -8,8 +8,10 @@
          com.example.myvpn.windows.web      the Windows build
          com.example.myvpn.linux.web        the Linux build
 
-       Choose the base once: the stores key your listings on these ids, and an installed app is known
-       by them, so they must not change after your first release.
+       Make the base your domain reversed, then the app's name, as VpnHood's own apps do
+       (com.vpnhood.connect): com.example.myvpn is My VPN from example.com. Choose it once: the stores
+       key your listings on these ids, and an installed app is known by them, so they must not change
+       after your first release.
 
        Your release files, the Windows executable and service, and the Linux binary and its service
        are called by the name's letters and digits (MyVPN). To call them otherwise, add

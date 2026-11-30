@@ -13,9 +13,13 @@ Change what's in `app/`:
 
 1. **`app/app.props`**: your app's id base and name, your company, and its version. Every build
    takes its ids from them (the Android packages, the iOS bundles and App Group, the Windows and
-   Linux ids), and the name it shows. Choose the base before your first release: the stores and
-   every install know your app by these ids, so they can't change later. `Company` is you as the
-   app's maker, named in the consent summary, the other documents the app shows and the
+   Linux ids), and the name it shows. Make the base your domain reversed, then the app's name, as
+   VpnHood's own apps do (`com.vpnhood.connect`): `com.example.myvpn` is My VPN from example.com.
+   Each build adds its platform and store to it (`com.example.myvpn.android` on Google Play,
+   `com.example.myvpn.android.web` for your website's APK), so every id says which app and which
+   build it is: keep the ids the build makes. Choose the base before your first release: the stores
+   and every install know your app by these ids, so they can't change later. `Company` is you as
+   the app's maker, named in the consent summary, the other documents the app shows and the
    executables' details.
 
    `Version` is three numbers, and its third counts your releases: 1 for the first, as it stands,
