@@ -69,7 +69,7 @@ builds' icon beside them.
 | `icon_foreground.svg` | Your logo at full size. Android shows it at 64%: keep it inside the circle that touches the square's sides, which a round launcher shows whole. iOS shows the whole square, and the Apple TV the whole logo, in the middle of its icon. |
 | `icon_monochrome.svg` | Your logo in one colour, which the system paints: Android's notifications, Quick Settings tile and themed icon. |
 | `banner.svg` | The wide banner, 16:9, that Android TV shows, and the Apple TV's top shelf, which shows only its middle: keep what it shows within the middle 55% of its height. |
-| `app.ico` | The Windows and Linux builds' icon: the executable's, the tray's and the Linux menu's. Store its 256 px picture as PNG, as icon editors do: the Linux build reads that one. |
+| `app.ico` | The Windows and Linux builds' icon: the executable's, the tray's and the Linux menu's. Store its 256 px picture as PNG, as icon editors do: the Linux build reads that one. Store its smaller pictures as PNG too, and the Linux menu and tray and the Store package's small logos use each at its size, as Windows does, where they would shrink the 256 px one: so a detail too small to see, a name in the logo, can be left out of them. |
 
 ## Android settings
 
