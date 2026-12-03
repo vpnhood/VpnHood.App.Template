@@ -9,7 +9,7 @@
     <LangVersion>latest</LangVersion>
     <!-- The VpnHood packages, one version for all of them: the one this template is made with,
          unless app/app.props names another. -->
-    <VpnHoodVersion Condition="'$(VpnHoodVersion)' == ''">9.1.875</VpnHoodVersion>
+    <VpnHoodVersion Condition="'$(VpnHoodVersion)' == ''">9.1.883</VpnHoodVersion>
     <!-- The desktop executable's name and the VPN host's. VpnHood's build gives an app these, but a
          VPN host references nothing of the app, so they are settled here, for both, by the same rules:
          the executable is the app's short name, with "Debug" after it in a Debug build, so a build of

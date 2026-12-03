@@ -2,6 +2,7 @@
   <!-- Your app. Every build takes its ids and its name from these two values:
 
          com.example.myvpn.android          the Google Play build
+         com.example.myvpn.android.samsung  the Galaxy Store build
          com.example.myvpn.android.web      the APK your website hands out
          com.example.myvpn.ios              the App Store build, with its network extension
                                             (…ios.networkextension) and App Group (group.…ios)

@@ -4,8 +4,8 @@
 > **Under construction.** This template isn't ready for use yet, and any part of it may still
 > change.
 
-Your own VPN app on VpnHood, for Android (Google Play and your website), iOS and the Apple TV (App
-Store), Windows and Linux. Everything VpnHood comes from NuGet: this repository holds only your app.
+Your own VPN app on VpnHood, for Android (Google Play, Galaxy Store and your website), iOS and the Apple
+TV (App Store), Windows and Linux. Everything VpnHood comes from NuGet: this repository holds only your app.
 
 ## Make it your app
 
@@ -16,8 +16,8 @@ Change what's in `app/`:
    Linux ids), and the name it shows. Make the base your domain reversed, then the app's name, as
    VpnHood's own apps do (`com.vpnhood.connect`): `com.example.myvpn` is My VPN from example.com.
    Each build adds its platform and store to it (`com.example.myvpn.android` on Google Play,
-   `com.example.myvpn.android.web` for your website's APK), so every id says which app and which
-   build it is: keep the ids the build makes. Choose the base before your first release: the stores
+   `com.example.myvpn.android.samsung` on Galaxy Store, `com.example.myvpn.android.web` for your
+   website's APK), so every id says which app and which build it is: keep the ids the build makes. Choose the base before your first release: the stores
    and every install know your app by these ids, so they can't change later. `Company` is you as
    the app's maker, named in the consent summary, the other documents the app shows and the
    executables' details.
@@ -42,7 +42,7 @@ Change what's in `app/`:
    | `ShowPoweredBy` | The menu's "Powered by VpnHood! ENGINE"; `false` hides it. |
    | `WebHostPort` | The port of the app's local web host, which a paired phone's address names; two apps on one device need two. Left out, 9090, and 9091 in a Debug build. |
    | `PortalBaseUri` | Your portal, for sign-in, plans and purchases. Without it the app has no accounts. |
-   | `GoogleSignInClientId` | Google sign-in on the Play build; required once `PortalBaseUri` is set. |
+   | `GoogleSignInClientId` | Google sign-in on the Play and Galaxy Store builds; required once `PortalBaseUri` is set. Google knows each of the two by an Android OAuth client of its own, for its package and signing key, made for this one client id. |
    | `RemoteSettingsUrl` | Settings the app fetches while it runs. |
    | `Ga4MeasurementId`, `AllowEndPointTracker` | Analytics, off unless set. The App Store build never sends any. |
    | `UpdateInfoBaseUrl` | Where the website APK's update feeds are ([Publish the website build](#publish-the-website-build)). Left out, that build hears of no update. |
@@ -73,7 +73,8 @@ builds' icon beside them.
 
 ## Android settings
 
-Each Android head (`src/VpnApp.Android.Google`, `src/VpnApp.Android.Web`) has two files of its own:
+Each Android head (`src/VpnApp.Android.Google`, `src/VpnApp.Android.Samsung`, `src/VpnApp.Android.Web`) has two
+files of its own:
 
 | File | What it is |
 | --- | --- |
@@ -99,6 +100,7 @@ VPN app needs them.
 | Build | Project | Needs |
 | --- | --- | --- |
 | Google Play | `src/VpnApp.Android.Google` | .NET 11 SDK with the `android` workload |
+| Galaxy Store | `src/VpnApp.Android.Samsung` | .NET 11 SDK with the `android` workload |
 | Website APK | `src/VpnApp.Android.Web` | .NET 11 SDK with the `android` workload |
 | App Store | `src/VpnApp.Ios.Apple` (bundles `src/VpnApp.Ios.Extension`), one app for iOS and the Apple TV | .NET 11 SDK with the `ios` and `tvos` workloads, and a Mac with Xcode to sign and run it |
 | Windows | `src/VpnApp.Windows.Web` (with `src/VpnApp.Windows.VpnHost`, the VPN service's own process) | .NET 11 SDK |

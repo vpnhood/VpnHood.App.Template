@@ -29,9 +29,11 @@
 		<PackageReference Include="VpnHood.AppHosting.Avalonia.Android" Version="$(VpnHoodVersion)" />
 		<PackageReference Include="VpnHood.AppUi.Avalonia.Classic" Version="$(VpnHoodVersion)" />
 		<PackageReference Include="VpnHood.AppUi.Assets.Classic" Version="$(VpnHoodVersion)" />
-		<!-- Google Play: its updates and reviews, and its billing and sign-in. -->
-		<PackageReference Include="VpnHood.AppLogic.Stores.GooglePlay.Core" Version="$(VpnHoodVersion)" />
+		<!-- Google Play: its updates and reviews, and its billing. -->
 		<PackageReference Include="VpnHood.AppLogic.Stores.GooglePlay" Version="$(VpnHoodVersion)" />
+		<PackageReference Include="VpnHood.AppLogic.Stores.GooglePlay.Billing" Version="$(VpnHoodVersion)" />
+		<!-- Sign-in with Google. -->
+		<PackageReference Include="VpnHood.AppLogic.Accounts.Google.Android" Version="$(VpnHoodVersion)" />
 		<!-- Sign-in and purchases on your portal. -->
 		<PackageReference Include="VpnHood.AppLogic.Portal" Version="$(VpnHoodVersion)" />
 	</ItemGroup>

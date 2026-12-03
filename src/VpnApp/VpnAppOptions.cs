@@ -36,6 +36,7 @@ public static class VpnAppOptions
         var defaultAccessKey = appConfigs.DefaultAccessKey ??
                                (AppConstants.IsDebugMode ? ClientOptions.TestAccessKey : null);
         return new AppOptions(context, AppConstants.IsDebugMode) {
+            AppIdBase = AppConstants.AppIdBase,
             PackageTitle = AppConstants.PackageTitle,
             CompanyName = AppConstants.CompanyName,
             // The app's own, from app/branding: the consent summary names the app and its maker from

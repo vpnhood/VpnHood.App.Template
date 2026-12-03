@@ -2,11 +2,13 @@ using Android.Runtime;
 using Microsoft.Extensions.Logging;
 using VpnHood.AppLogic.Abstractions.Accounts;
 using VpnHood.AppLogic.Abstractions.Billing;
+using VpnHood.AppLogic.Accounts.Google.Android;
 using VpnHood.AppLogic.App;
 using VpnHood.AppLogic.App.Android.Constants;
 using VpnHood.AppLogic.App.Services.Updaters;
 using VpnHood.AppLogic.Portal;
 using VpnHood.AppLogic.Stores.GooglePlay;
+using VpnHood.AppLogic.Stores.GooglePlay.Billing;
 using VpnHood.AppHosting.Avalonia.Android;
 using VpnHood.AppUi.Avalonia.Classic;
 using VpnHood.Net.Toolkit.Logging;
@@ -71,7 +73,7 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
             // Google sign-in, Play's billing, and your portal behind both: the portal maps each store
             // product to the plan it redeems.
             var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
-                appConfigs.PortalBaseUri, context.AppId, [new GooglePlayAuthenticationProvider(googleSignInClientId)],
+                appConfigs.PortalBaseUri, context.AppId, [new GoogleAuthenticationProvider(googleSignInClientId)],
                 restoreCredentialProvider: new GoogleRestoreCredentialProvider());
             return new PortalAccountProvider(authenticationProvider, TryCreateBillingProvider(),
                 portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);

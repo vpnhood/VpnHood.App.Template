@@ -1,11 +1,13 @@
 using Foundation;
 using Microsoft.Extensions.Logging;
 using VpnHood.AppLogic.Abstractions.Accounts;
+using VpnHood.AppLogic.Accounts.Apple.Ios;
 using VpnHood.AppLogic.App;
 using VpnHood.AppLogic.App.Ios;
 using VpnHood.AppLogic.App.Services.Updaters;
 using VpnHood.AppLogic.Portal;
 using VpnHood.AppLogic.Stores.AppStore;
+using VpnHood.AppLogic.Stores.AppStore.Billing;
 using VpnHood.AppHosting.Avalonia.Ios;
 using VpnHood.AppUi.Avalonia.Classic;
 using VpnHood.Core.Client.Abstractions;

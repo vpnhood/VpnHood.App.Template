@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<Description>The app for Android, on Galaxy Store</Description>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net11.0-android37.0</TargetFramework>
+		<SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+		<!-- An app of its own on Galaxy Store, apart from the Play build: Play signs that one with
+		     Google's key, so an APK signed with yours could never update a Play install. Its id says so
+		     (….android.samsung). -->
+		<VhAppIdChannel>samsung</VhAppIdChannel>
+		<!-- The store's id in Debug too, without the rule's .debug: Samsung IAP's test mode, which a
+		     Debug build runs, knows only the package of your app in Seller Portal. -->
+		<ApplicationId>$(VhAppIdBase).android.$(VhAppIdChannel)</ApplicationId>
+		<!-- Galaxy Store takes an APK. -->
+		<AndroidPackageFormat>apk</AndroidPackageFormat>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
+		<!-- Galaxy Store reaches Samsung's phones and tablets, all ARM: x64 would be a third of the APK. -->
+		<RuntimeIdentifiers>android-arm64;android-arm</RuntimeIdentifiers>
+		<PublishTrimmed>True</PublishTrimmed>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../VpnApp/VpnApp.csproj" />
+		<!-- Android as the app runs on it: the device, the tile. -->
+		<PackageReference Include="VpnHood.AppLogic.App.Android" Version="$(VpnHoodVersion)" />
+		<!-- The VPN service, which the APK carries beside the app. -->
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.Android" Version="$(VpnHoodVersion)" />
+		<!-- The UI, as the app's activity: the host, the pages and the files they draw. -->
+		<PackageReference Include="VpnHood.AppHosting.Avalonia.Android" Version="$(VpnHoodVersion)" />
+		<PackageReference Include="VpnHood.AppUi.Avalonia.Classic" Version="$(VpnHoodVersion)" />
+		<PackageReference Include="VpnHood.AppUi.Assets.Classic" Version="$(VpnHoodVersion)" />
+		<!-- Galaxy Store: its updates and reviews, and its billing, Samsung IAP. -->
+		<PackageReference Include="VpnHood.AppLogic.Stores.GalaxyStore" Version="$(VpnHoodVersion)" />
+		<PackageReference Include="VpnHood.AppLogic.Stores.GalaxyStore.Billing" Version="$(VpnHoodVersion)" />
+		<!-- Sign-in with Google, as on Play: a phone with Google's services has it. -->
+		<PackageReference Include="VpnHood.AppLogic.Accounts.Google.Android" Version="$(VpnHoodVersion)" />
+		<!-- Sign-in and purchases on your portal. -->
+		<PackageReference Include="VpnHood.AppLogic.Portal" Version="$(VpnHoodVersion)" />
+	</ItemGroup>
+</Project>

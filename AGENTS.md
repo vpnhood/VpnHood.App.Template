@@ -36,7 +36,7 @@ its platform and store to it, so leave the heads' ids to the build.
 | --- | --- | --- |
 | Windows | `dotnet build src/VpnApp.Windows.Web` | the .NET 11 SDK |
 | Linux | `dotnet build src/VpnApp.Linux.Web` | the .NET 11 SDK |
-| Android | `dotnet build src/VpnApp.Android.Google` | the `android` workload |
+| Android | `dotnet build src/VpnApp.Android.Google` (Galaxy Store: `src/VpnApp.Android.Samsung`) | the `android` workload |
 | iOS and the Apple TV | `dotnet build src/VpnApp.Ios.Apple -f net11.0-ios` (or `net11.0-tvos`) | the `ios` and `tvos` workloads, and a Mac with Xcode |
 
 The Windows or Linux build is the quickest check of a change. A Debug build without a `DefaultAccessKey` connects to

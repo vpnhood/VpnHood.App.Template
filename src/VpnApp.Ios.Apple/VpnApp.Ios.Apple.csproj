@@ -52,9 +52,11 @@
     <PackageReference Include="VpnHood.AppHosting.Avalonia.Ios" Version="$(VpnHoodVersion)" />
     <PackageReference Include="VpnHood.AppUi.Avalonia.Classic" Version="$(VpnHoodVersion)" />
     <PackageReference Include="VpnHood.AppUi.Assets.Classic" Version="$(VpnHoodVersion)" />
-    <!-- The App Store: its updates and reviews, and StoreKit billing and Sign in with Apple. -->
-    <PackageReference Include="VpnHood.AppLogic.Stores.AppStore.Core" Version="$(VpnHoodVersion)" />
+    <!-- The App Store: its updates and reviews, and its StoreKit billing. -->
     <PackageReference Include="VpnHood.AppLogic.Stores.AppStore" Version="$(VpnHoodVersion)" />
+    <PackageReference Include="VpnHood.AppLogic.Stores.AppStore.Billing" Version="$(VpnHoodVersion)" />
+    <!-- Sign in with Apple. -->
+    <PackageReference Include="VpnHood.AppLogic.Accounts.Apple.Ios" Version="$(VpnHoodVersion)" />
     <!-- Sign-in and purchases on your portal. -->
     <PackageReference Include="VpnHood.AppLogic.Portal" Version="$(VpnHoodVersion)" />
   </ItemGroup>
