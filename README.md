@@ -39,7 +39,7 @@ Change what's in `app/`:
    | `UiTheme` | `violet` or `blue`. |
    | `DefaultAccessKey` | The access key of your server, the one the app connects to. A Debug build without one uses VpnHood's test server. |
    | `Links` | The pages the app links to: `PrivacyPolicy` and `TermsOfUse` (the paywall, Settings > Privacy and the first run), and the menu's `Website`, `WhatsNew`, `Feedback`, `LinkedIn`, `Facebook`, `Instagram` and `X`. A link left out isn't shown. Without `TermsOfUse`, the App Store build links Apple's standard EULA; your terms, once set, have to name that EULA as the licence of a copy from the App Store, or be registered in App Store Connect as the app's own. |
-   | `ShowPoweredBy` | The menu's "Powered by VpnHood! ENGINE"; `false` hides it. |
+   | `ShowPoweredBy` | The menu's "Powered by VpnHood! ENGINE" and the engine's card on the Credits page; `false` hides both. The engine's license, the LGPL 2.1, asks an app built on it to say so and name the license: an app that hides them says it elsewhere, such as in its documentation. |
    | `WebHostPort` | The port of the app's local web host, which a paired phone's address names; two apps on one device need two. Left out, 9090, and 9091 in a Debug build. |
    | `PortalBaseUri` | Your portal, for sign-in, plans and purchases. Without it the app has no accounts. |
    | `GoogleSignInClientId` | Google sign-in on the Play and Galaxy Store builds; required once `PortalBaseUri` is set. Google knows each of the two by an Android OAuth client of its own, for its package and signing key, made for this one client id. |
@@ -58,6 +58,10 @@ Change what's in `app/`:
    | `content/en/privacy-consent.md` | The summary the app shows on first run, with `{appName}` and `{companyName}` filled in. It's legal text, so make it say what you and your servers actually do. For another language, add `content/<language>/privacy-consent.md`; a language without one shows English. |
 
 The access key gives access to your servers, so keep it out of a public repository.
+
+The menu's Credits page shows IP2Location's credit in your app's name. The app's country data is
+free under CC BY-SA 4.0 on that condition
+([licensing notes](https://github.com/vpnhood/VpnHood.Net.IpLocations.Assets.Ip2LocationLite#licensing--read-this-before-you-ship)).
 
 Then replace the icons, which are neutral placeholders, with yours: four SVGs in `app/icons/`, from
 which the build draws every size Android, iOS and the Apple TV ask for, and the Windows and Linux
