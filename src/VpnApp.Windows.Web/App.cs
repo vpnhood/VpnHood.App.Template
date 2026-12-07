@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using VpnHood.AppLogic.Abstractions.Accounts;
 using VpnHood.AppLogic.App;
+using VpnHood.AppLogic.App.Services.Updaters;
 using VpnHood.AppLogic.Portal;
 using VpnHood.AppHosting.Avalonia.Desktop;
 using VpnHood.AppHosting.Desktop;
@@ -35,6 +36,13 @@ internal static class App
         // No store rules this build: a buyer may type a premium code in, or buy in your own shop.
         options.Premium = VpnAppOptions.CreatePremium(allowImportAccessCode: true, isPurchaseUrlSupported: true);
         options.AccountProvider = CreateAccountProvider(appConfigs, context);
+        // An install made by your installer finds its update feed and its updater: the notice's Update downloads the
+        // new version and Install hands it to the updater. A build run from its folder, as this template's, has none.
+        if (WindowsAppUpdaterProvider.TryCreate(context) is { } updater)
+            options.UpdaterOptions = new AppUpdaterOptions {
+                UpdateInfoUrl = updater.UpdateInfoUrl,
+                UpdaterProvider = updater
+            };
         return options;
     }
 

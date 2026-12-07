@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "VpnApp.Windows": {
+      "commandName": "Executable",
+      "executablePath": "dotnet",
+      "commandLineArgs": "$(TargetFileName) dev"
+    }
+  }
+}

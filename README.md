@@ -114,7 +114,8 @@ For example, `dotnet build src/VpnApp.Windows.Web`. The App Store build makes bo
 or `-f net11.0-tvos` makes one.
 
 A Debug build of the Windows or Linux app is called by the short name and `Debug` (`MyVPNDebug`), its
-service and VPN host too, so it runs beside an installed release of your app.
+service and VPN host too, so it runs beside an installed release of your app. Run from your IDE, it starts with
+`dev`, which runs the service and the window in one process, so a debugger needs no installed service.
 
 The VpnHood packages come at the version this template names. To take another, a newer VpnHood for
 example, add `<VpnHoodVersion>9.2.900</VpnHoodVersion>` to `app/app.props`, with the version you want.
