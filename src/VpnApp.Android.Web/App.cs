@@ -75,7 +75,8 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
             // browser.
             var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
                 appConfigs.PortalBaseUri, context.AppId, []);
-            var billingProvider = new PortalWebBillingProvider(appConfigs.PortalBaseUri, context.AppId);
+            var billingProvider = new PortalWebBillingProvider(appConfigs.PortalBaseUri, context.AppId,
+                authenticationProvider: authenticationProvider);
             return new PortalAccountProvider(authenticationProvider, billingProvider: billingProvider,
                 portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);
         }

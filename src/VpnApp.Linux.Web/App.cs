@@ -55,7 +55,8 @@ internal static class App
             // the portal's own sign-in, and checkout in the browser of the person at the window
             var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
                 appConfigs.PortalBaseUri, context.AppId, []);
-            var billingProvider = new PortalWebBillingProvider(appConfigs.PortalBaseUri, context.AppId);
+            var billingProvider = new PortalWebBillingProvider(appConfigs.PortalBaseUri, context.AppId,
+                authenticationProvider: authenticationProvider);
             return new PortalAccountProvider(authenticationProvider, billingProvider: billingProvider,
                 portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);
         }

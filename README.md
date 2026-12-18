@@ -1,9 +1,5 @@
 # VpnHood App Template
 
-> [!WARNING]
-> **Under construction.** This template isn't ready for use yet, and any part of it may still
-> change.
-
 Your own VPN app on VpnHood, for Android (Google Play, Galaxy Store and your website), iOS and the Apple
 TV (App Store), Windows and Linux. Everything VpnHood comes from NuGet: this repository holds only your app.
 
@@ -138,7 +134,9 @@ the arm64 feed, and any other only the universal one. `<signing>` names your key
 -p:AndroidSigningStorePass=… -p:AndroidSigningKeyPass=…`). Sign every release with the same key:
 Android installs an update only over a copy signed with it.
 
-## Not in the template yet
+## What the template leaves to you
 
 - Ads, crash reports, and install attribution.
-- The Windows and Linux builds' installers and update feeds, and publishing to the stores.
+- The Windows and Linux builds' installers and their update feeds.
+- Publishing to the stores: VpnHood's [publishing guides](https://github.com/vpnhood/VpnHood/blob/develop/docs/publish-your-app/README.md#7-creating-the-app-in-each-store)
+  have each store's steps.
