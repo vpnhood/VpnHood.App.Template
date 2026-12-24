@@ -11,7 +11,7 @@ public class VpnAppConfigs : AppConfigs
     public Uri? PortalBaseUri { get; set; }
 
     // Google sign-in on the Play build: the OAuth client id Google issued for your package and your
-    // signing key. The Play build needs it once the portal is set.
+    // signing key. Left out, that build offers the portal's own sign-in alone.
     public string? GoogleSignInClientId { get; set; }
 
     // The settings as this project embeds them, for every build.

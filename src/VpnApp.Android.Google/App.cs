@@ -1,7 +1,4 @@
 using Android.Runtime;
-using Microsoft.Extensions.Logging;
-using VpnHood.AppLogic.Abstractions.Accounts;
-using VpnHood.AppLogic.Abstractions.Billing;
 using VpnHood.AppLogic.Accounts.Google.Android;
 using VpnHood.AppLogic.App;
 using VpnHood.AppLogic.App.Android.Constants;
@@ -11,7 +8,6 @@ using VpnHood.AppLogic.Stores.GooglePlay;
 using VpnHood.AppLogic.Stores.GooglePlay.Billing;
 using VpnHood.AppHosting.Avalonia.Android;
 using VpnHood.AppUi.Avalonia.Classic;
-using VpnHood.Net.Toolkit.Logging;
 
 namespace VpnApp.Android.Google;
 
@@ -45,7 +41,16 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
         var appConfigs = VpnAppConfigs.Load();
         var options = VpnAppOptions.Create(context, appConfigs);
         options.UserReviewProvider = new GooglePlayInAppUserReviewProvider();
-        options.AccountProvider = CreateAccountProvider(appConfigs, context);
+        // Google sign-in, Play's billing, and your portal behind both: the portal maps each store product
+        // to the plan it redeems. Without a portal the app has no account.
+        options.AccountProvider = PortalAccountProvider.Create(new PortalAccountOptions {
+            PortalBaseUrl = appConfigs.PortalBaseUri,
+            PackageName = context.AppId,
+            Storage = context.NoBackupStorage,
+            AuthenticationExternalProviders = [new GoogleAuthenticationProvider(appConfigs.GoogleSignInClientId)],
+            RestoreCredentialProvider = new GoogleRestoreCredentialProvider(),
+            BillingProvider = new GooglePlayBillingProvider()
+        });
         // A premium code may be typed in here; buying in your own shop may not: Play forbids steering
         // a buyer out of the store.
         options.Premium = VpnAppOptions.CreatePremium(allowImportAccessCode: true, isPurchaseUrlSupported: false);
@@ -56,40 +61,5 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
             PromptDelay = TimeSpan.FromDays(3)
         };
         return options;
-    }
-
-    private static IAccountProvider? CreateAccountProvider(VpnAppConfigs appConfigs, AppOptionsContext context)
-    {
-        try {
-            // no portal: the app has no account at all rather than half of one
-            if (appConfigs.PortalBaseUri == null)
-                return null;
-
-            var googleSignInClientId = appConfigs.GoogleSignInClientId ??
-                throw new InvalidOperationException("app/appsettings.json names a portal but no GoogleSignInClientId.");
-
-            // Google sign-in, Play's billing, and your portal behind both: the portal maps each store
-            // product to the plan it redeems.
-            var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
-                appConfigs.PortalBaseUri, context.AppId, [new GoogleAuthenticationProvider(googleSignInClientId)],
-                restoreCredentialProvider: new GoogleRestoreCredentialProvider());
-            return new PortalAccountProvider(authenticationProvider, TryCreateBillingProvider(),
-                portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);
-        }
-        catch (Exception ex) {
-            VhLogger.Instance.LogError(ex, "Could not create the account provider.");
-            return null;
-        }
-    }
-
-    private static IBillingProvider? TryCreateBillingProvider()
-    {
-        try {
-            return new GooglePlayBillingProvider();
-        }
-        catch (Exception ex) {
-            VhLogger.Instance.LogError(ex, "Could not create the Google Play billing provider.");
-            return null;
-        }
     }
 }

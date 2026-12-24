@@ -1,7 +1,4 @@
 using Android.Runtime;
-using Microsoft.Extensions.Logging;
-using VpnHood.AppLogic.Abstractions.Accounts;
-using VpnHood.AppLogic.Abstractions.Billing;
 using VpnHood.AppLogic.Accounts.Google.Android;
 using VpnHood.AppLogic.App;
 using VpnHood.AppLogic.App.Android.Constants;
@@ -11,7 +8,6 @@ using VpnHood.AppLogic.Stores.GalaxyStore;
 using VpnHood.AppLogic.Stores.GalaxyStore.Billing;
 using VpnHood.AppHosting.Avalonia.Android;
 using VpnHood.AppUi.Avalonia.Classic;
-using VpnHood.Net.Toolkit.Logging;
 
 namespace VpnApp.Android.Samsung;
 
@@ -47,7 +43,19 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
         var appConfigs = VpnAppConfigs.Load();
         var options = VpnAppOptions.Create(context, appConfigs);
         options.UserReviewProvider = new GalaxyStoreInAppUserReviewProvider();
-        options.AccountProvider = CreateAccountProvider(appConfigs, context);
+        // Google sign-in, Samsung IAP, and your portal behind both: the portal maps each store product to the
+        // plan it redeems. Without a portal the app has no account. Google knows this build by an OAuth
+        // client of its own (this package and its signing key), made for the same client id as the Play
+        // build's. Samsung's test mode in a Debug build: its purchases cost nothing, and Samsung allows it
+        // only while the app is Registering or Updating in Seller Portal.
+        options.AccountProvider = PortalAccountProvider.Create(new PortalAccountOptions {
+            PortalBaseUrl = appConfigs.PortalBaseUri,
+            PackageName = context.AppId,
+            Storage = context.NoBackupStorage,
+            AuthenticationExternalProviders = [new GoogleAuthenticationProvider(appConfigs.GoogleSignInClientId)],
+            RestoreCredentialProvider = new GoogleRestoreCredentialProvider(),
+            BillingProvider = new GalaxyStoreBillingProvider(isTestMode: AppConstants.IsDebugMode)
+        });
         // A premium code may be typed in here; buying in your own shop may not: Samsung wants its own
         // checkout for what the app sells.
         options.Premium = VpnAppOptions.CreatePremium(allowImportAccessCode: true, isPurchaseUrlSupported: false);
@@ -59,44 +67,5 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
             PromptDelay = TimeSpan.FromDays(3)
         };
         return options;
-    }
-
-    private static IAccountProvider? CreateAccountProvider(VpnAppConfigs appConfigs, AppOptionsContext context)
-    {
-        try {
-            // no portal: the app has no account at all rather than half of one
-            if (appConfigs.PortalBaseUri == null)
-                return null;
-
-            // Google knows this build by an OAuth client of its own (this package and its signing key),
-            // made for the same client id as the Play build's.
-            var googleSignInClientId = appConfigs.GoogleSignInClientId ??
-                throw new InvalidOperationException("app/appsettings.json names a portal but no GoogleSignInClientId.");
-
-            // Google sign-in, Samsung IAP, and your portal behind both: the portal maps each store
-            // product to the plan it redeems.
-            var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
-                appConfigs.PortalBaseUri, context.AppId, [new GoogleAuthenticationProvider(googleSignInClientId)],
-                restoreCredentialProvider: new GoogleRestoreCredentialProvider());
-            return new PortalAccountProvider(authenticationProvider, TryCreateBillingProvider(),
-                portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);
-        }
-        catch (Exception ex) {
-            VhLogger.Instance.LogError(ex, "Could not create the account provider.");
-            return null;
-        }
-    }
-
-    private static IBillingProvider? TryCreateBillingProvider()
-    {
-        try {
-            // Samsung's test mode in a Debug build: its purchases cost nothing, and Samsung allows it
-            // only while the app is Registering or Updating in Seller Portal.
-            return new GalaxyStoreBillingProvider(isTestMode: AppConstants.IsDebugMode);
-        }
-        catch (Exception ex) {
-            VhLogger.Instance.LogError(ex, "Could not create the Galaxy Store billing provider.");
-            return null;
-        }
     }
 }

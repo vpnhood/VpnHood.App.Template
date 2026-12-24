@@ -38,7 +38,7 @@ Change what's in `app/`:
    | `ShowPoweredBy` | The menu's "Powered by VpnHood! ENGINE" and the engine's card on the Credits page; `false` hides both. The engine's license, the LGPL 2.1, asks an app built on it to say so and name the license: an app that hides them says it elsewhere, such as in its documentation. |
    | `WebHostPort` | The port of the app's local web host, which a paired phone's address names; two apps on one device need two. Left out, 9090, and 9091 in a Debug build. |
    | `PortalBaseUri` | Your portal, for sign-in, plans and purchases. Without it the app has no accounts. |
-   | `GoogleSignInClientId` | Google sign-in on the Play and Galaxy Store builds; required once `PortalBaseUri` is set. Google knows each of the two by an Android OAuth client of its own, for its package and signing key, made for this one client id. |
+   | `GoogleSignInClientId` | Google sign-in on the Play and Galaxy Store builds. Without it they offer your portal's own sign-in alone. Google knows each of the two by an Android OAuth client of its own, for its package and signing key, made for this one client id. |
    | `RemoteSettingsUrl` | Settings the app fetches while it runs. |
    | `Ga4MeasurementId`, `AllowEndPointTracker` | Analytics, off unless set. The App Store build never sends any. |
    | `UpdateInfoBaseUrl` | Where the website APK's update feeds are ([Publish the website build](#publish-the-website-build)). Left out, that build hears of no update. |

@@ -1,6 +1,5 @@
 using Foundation;
 using Microsoft.Extensions.Logging;
-using VpnHood.AppLogic.Abstractions.Accounts;
 using VpnHood.AppLogic.Accounts.Apple.Ios;
 using VpnHood.AppLogic.App;
 using VpnHood.AppLogic.App.Ios;
@@ -11,7 +10,6 @@ using VpnHood.AppLogic.Stores.AppStore.Billing;
 using VpnHood.AppHosting.Avalonia.Ios;
 using VpnHood.AppUi.Avalonia.Classic;
 using VpnHood.Core.Client.Abstractions;
-using VpnHood.Net.Toolkit.Logging;
 
 namespace VpnApp.Ios.Apple;
 
@@ -57,7 +55,16 @@ public class AppDelegate : IosAvaloniaAppDelegate<ClassicAvaloniaApp>
         // to say what it collects on a screen before first use, and the store's own pages are not one.
         // The premium tier stays as VpnAppOptions makes it: the App Store forbids unlocking with a
         // code typed in, and steering a buyer to your own shop.
-        options.AccountProvider = CreateAccountProvider(appConfigs, context);
+
+        // Sign in with Apple, StoreKit billing, and your portal behind both: the portal maps each store
+        // product to the plan it redeems. Without a portal the app has no account.
+        options.AccountProvider = PortalAccountProvider.Create(new PortalAccountOptions {
+            PortalBaseUrl = appConfigs.PortalBaseUri,
+            PackageName = context.AppId,
+            Storage = context.NoBackupStorage,
+            AuthenticationExternalProviders = [new AppleAuthenticationProvider()],
+            BillingProvider = new AppStoreBillingProvider()
+        });
 #if TVOS
         // StoreKit has no in-app rating prompt on tvOS, and a TV is never a Mac.
         options.Transport = ClientTransportOptions.ForCurrentPlatform();
@@ -76,25 +83,5 @@ public class AppDelegate : IosAvaloniaAppDelegate<ClassicAvaloniaApp>
             UpdaterProvider = new AppStoreAppUpdaterProvider(options.AppVersion)
         };
         return options;
-    }
-
-    private static IAccountProvider? CreateAccountProvider(VpnAppConfigs appConfigs, AppOptionsContext context)
-    {
-        try {
-            // no portal: the app has no account at all rather than half of one
-            if (appConfigs.PortalBaseUri == null)
-                return null;
-
-            // Sign in with Apple, StoreKit billing, and your portal behind both: the portal maps each
-            // store product to the plan it redeems.
-            var authenticationProvider = new PortalAuthenticationProvider(context.NoBackupStorage,
-                appConfigs.PortalBaseUri, context.AppId, [new AppleAuthenticationProvider()]);
-            return new PortalAccountProvider(authenticationProvider, new AppStoreBillingProvider(),
-                portalBaseUrl: appConfigs.PortalBaseUri, packageName: context.AppId);
-        }
-        catch (Exception ex) {
-            VhLogger.Instance.LogError(ex, "Could not create the account provider.");
-            return null;
-        }
     }
 }
