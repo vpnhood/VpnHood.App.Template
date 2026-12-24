@@ -44,8 +44,6 @@ public class App(IntPtr javaReference, JniHandleOwnership transfer)
     {
         var appConfigs = VpnAppConfigs.Load();
         var options = VpnAppOptions.Create(context, appConfigs);
-        // the store took the person's acceptance at install
-        options.IsLicenseAgreementRequired = false;
         options.UserReviewProvider = new GooglePlayInAppUserReviewProvider();
         options.AccountProvider = CreateAccountProvider(appConfigs, context);
         // A premium code may be typed in here; buying in your own shop may not: Play forbids steering
