@@ -32,10 +32,11 @@ Change what's in `app/`:
 
    | Key | What it is |
    | --- | --- |
-   | `UiTheme` | `violet` or `blue`. |
+   | `UiTheme` | `violet`, `blue`, or the name of [a look of your own](#a-look-of-your-own). |
    | `DefaultAccessKey` | The access key of your server, the one the app connects to. A Debug build without one uses VpnHood's test server. |
    | `Links` | The pages the app links to: `PrivacyPolicy` and `TermsOfUse` (the paywall, Settings > Privacy and the first run), and the menu's `Website`, `WhatsNew`, `Feedback`, `LinkedIn`, `Facebook`, `Instagram` and `X`. A link left out isn't shown. Without `TermsOfUse`, the App Store build links Apple's standard EULA; your terms, once set, have to name that EULA as the licence of a copy from the App Store, or be registered in App Store Connect as the app's own. |
    | `ShowPoweredBy` | The menu's "Powered by VpnHood! ENGINE" and the engine's card on the Credits page; `false` hides both. The engine's license, the LGPL 2.1, asks an app built on it to say so and name the license: an app that hides them says it elsewhere, such as in its documentation. |
+   | `PoweredByText` | Words of your own after "Powered by", such as your company's name, in place of "VpnHood! ENGINE". The Credits page keeps the engine's card. |
    | `WebHostPort` | The port of the app's local web host, which a paired phone's address names; two apps on one device need two. Left out, 9090, and 9091 in a Debug build. |
    | `PortalBaseUri` | Your portal, for sign-in, plans and purchases. Without it the app has no accounts. |
    | `GoogleSignInClientId` | Google sign-in on the Play and Galaxy Store builds. Without it they offer your portal's own sign-in alone. Google knows each of the two by an Android OAuth client of its own, for its package and signing key, made for this one client id. |
@@ -52,6 +53,51 @@ Change what's in `app/`:
    | --- | --- |
    | `images/logo.png` | Your logo: a square PNG, 150×150 or larger. The app shows it at 50×50. |
    | `content/en/privacy-consent.md` | The summary the app shows on first run, with `{appName}` and `{companyName}` filled in. It's legal text, so make it say what you and your servers actually do. For another language, add `content/<language>/privacy-consent.md`; a language without one shows English. |
+   | `themes/<name>/manifest.json` | [A look of your own](#a-look-of-your-own): your colours, and how the home page is laid out. |
+
+### A look of your own
+
+`violet` and `blue` are VpnHood's looks. For your own colours and layout, add `app/branding/themes/acme/manifest.json`, `acme`
+being any name you like, and set `UiTheme` to that name:
+
+```json
+{
+  "schemaVersion": 1,
+  "basedOn": "blue",
+  "home": "globe",
+  "settings": "buttons",
+  "menu": "bottom",
+  "tones": {
+    "Blue20": "#eceef6",
+    "Blue50": "#9da9ff",
+    "Blue100": "#848fff",
+    "Blue200": "#3c37af",
+    "Blue280": "#2c278a",
+    "Blue290": "#25207a",
+    "Blue300": "#221d71",
+    "Blue330": "#1c185e",
+    "Blue400": "#130e4a",
+    "Blue500": "#0a0830",
+    "Green100": "#b6c0ff"
+  },
+  "colors": {
+    "windowBackground": "#3c37af",
+    "navigationBar": "#221d71",
+    "progressBar": "#848fff"
+  }
+}
+```
+
+| Name | What it is |
+| --- | --- |
+| `basedOn` | `blue` or `violet`: the look yours starts from. |
+| `home` | The home page: `classic`, `map`, `globe`, `switch` or `cards`. |
+| `settings` | How the home page shows the location, the splits and the protocol: `rows`, `buttons` or `drawer`. |
+| `menu` | Where the menu is: `drawer`, or `bottom` for a bar at the foot of the app. |
+| `tones` | Your colours, each in place of VpnHood's colour of that name. The names are in VpnHood's [Colors.axaml](https://github.com/vpnhood/VpnHood/blob/main/src/libs/AppUi/VpnHood.AppUi.Avalonia.Classic/Styles/Colors.axaml). From light to dark is the easiest order to keep: `Blue200` to `Blue500` are backgrounds, and `Blue100` and `Green100` stand out on them. |
+| `colors` | What's around the pages: the window before the first page is drawn, Android's navigation bar and the progress bar. |
+
+`home`, `settings` and `menu` may be left out, and so may any tone: the app then keeps VpnHood's.
 
 The access key gives access to your servers, so keep it out of a public repository.
 

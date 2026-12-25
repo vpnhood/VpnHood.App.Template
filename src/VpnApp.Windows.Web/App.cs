@@ -21,6 +21,7 @@ internal static class App
             AppVersion = Version.Parse(AppConstants.AppVersion),
             AppOptionsFactory = CreateAppOptions,
             IsAddAccessKeySupported = VpnAppOptions.IsAddAccessKeySupported,
+            UiZipAssetPaths = VpnAppOptions.UiZipAssetPaths,
             Ui = new AvaloniaDesktopUi<ClassicAvaloniaApp>()
         });
     }

@@ -9,7 +9,7 @@
     <LangVersion>latest</LangVersion>
     <!-- The VpnHood packages, one version for all of them: the one this template is made with,
          unless app/app.props names another. -->
-    <VpnHoodVersion Condition="'$(VpnHoodVersion)' == ''">9.1.906</VpnHoodVersion>
+    <VpnHoodVersion Condition="'$(VpnHoodVersion)' == ''">9.1.909</VpnHoodVersion>
     <!-- The desktop executable's name and the VPN host's. VpnHood's build gives an app these, but a
          VPN host references nothing of the app, so they are settled here, for both, by the same rules:
          the executable is the app's short name, with "Debug" after it in a Debug build, so a build of
@@ -23,6 +23,8 @@
     <!-- The app's settings, app/appsettings.json: VpnApp embeds them, and the VpnHood build reads the
          theme they name (UiTheme) for the colour the app's launch screen shows. -->
     <VhAppSettingsFile>$(MSBuildThisFileDirectory)app/appsettings.json</VhAppSettingsFile>
+    <!-- The app's own files for its UI. The VpnHood build looks here first for that theme. -->
+    <VhAppBrandingDir>$(MSBuildThisFileDirectory)app/branding</VhAppBrandingDir>
     <!-- The app's icons, four SVGs in app/icons, which the VpnHood build draws at every size Android,
          iOS and the Apple TV ask for. app.ico beside them is the Windows and Linux builds' own, which
          their projects name. -->

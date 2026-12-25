@@ -29,6 +29,10 @@ public static class VpnAppOptions
         AppFeature.SplitDomain
     ];
 
+    // The zips that the UI draws from, the app's own files (app/branding) first: each replaces the store's of the same path. The app
+    // has them from its options, and a desktop's window, which is a process of its own, from its head.
+    public static IReadOnlyList<string> UiZipAssetPaths { get; } = ["assets/app.zip", "assets/ui.zip"];
+
     public static AppOptions Create(AppOptionsContext context, VpnAppConfigs appConfigs)
     {
         var packagedAssetProvider = context.PackagedAssetProvider;
@@ -45,6 +49,7 @@ public static class VpnAppOptions
             PrivacyConsentAssetName = "privacy-consent",
             Links = appConfigs.Links,
             ShowPoweredBy = appConfigs.ShowPoweredBy,
+            PoweredByText = appConfigs.PoweredByText,
             UiTheme = appConfigs.UiTheme,
             // an empty key would not parse
             AccessKeys = string.IsNullOrEmpty(defaultAccessKey) ? [] : [defaultAccessKey],
@@ -57,11 +62,7 @@ public static class VpnAppOptions
             AllowEndPointStrategy = appConfigs.AllowEndPointStrategy,
             WebHostPort = appConfigs.WebHostPort,
             IpLocationZipAsset = new Asset(packagedAssetProvider, "iplocations/IpLocations.zip"),
-            // the app's own files (app/branding) first: each replaces the store's of the same path
-            UiZipAssets = [
-                new Asset(packagedAssetProvider, "assets/app.zip"),
-                new Asset(packagedAssetProvider, "assets/ui.zip")
-            ],
+            UiZipAssets = UiZipAssetPaths.Select(x => new Asset(packagedAssetProvider, x)).ToArray(),
             // the page a paired phone opens: this same UI, as its browser build
             WebRootZipAsset = new Asset(packagedAssetProvider, "assets/web-root.zip"),
             WebHostFactory = new VpnHoodAppWebHostFactory()
